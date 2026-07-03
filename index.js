@@ -1,5 +1,5 @@
 const authentication = require('./authentication');
-
+const createCheckout = require('./creates/checkout');
 // This function runs before EVERY API call Zapier makes
 const includeBearerToken = (request, z, bundle) => {
   if (bundle.authData.sessionKey) {
@@ -24,5 +24,7 @@ module.exports = {
   resources: {},
   triggers: {},
   searches: {},
-  creates: {}
+  creates: {
+    [createCheckout.key]: createCheckout
+  }
 };
